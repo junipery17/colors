@@ -1,5 +1,5 @@
-import { ColorSwatch } from "../ColorSwatch/ColorSwatch";
-import type { Palette } from "../../types/palette";
+import { ColorSwatch } from "@/components/ColorSwatch/ColorSwatch";
+import type { Palette } from "@/types/palette";
 
 interface PaletteDisplayProps {
   palette: Palette;
@@ -8,9 +8,9 @@ interface PaletteDisplayProps {
 
 export function PaletteDisplay({ palette, proportions }: PaletteDisplayProps) {
   return (
-    <div>
-      <h3>{palette.name}</h3>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+    <div className="flex flex-col gap-3">
+      <h3 className="text-sm font-medium text-muted-foreground">{palette.name}</h3>
+      <div className="flex flex-wrap gap-3">
         {palette.colors.map((color, index) => (
           <ColorSwatch
             key={color.hex + index}

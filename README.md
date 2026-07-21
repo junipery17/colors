@@ -5,7 +5,7 @@ A tool for artists to build color palettes with color theory, extract palettes f
 ## Structure
 
 - `backend/` — FastAPI service (color theory, color shifting, k-means image extraction)
-- `frontend/` — React + TypeScript (Vite) UI
+- `frontend/` — React + TypeScript (Vite), styled with Tailwind CSS and shadcn/ui
 
 ## Running locally
 
@@ -42,3 +42,12 @@ docker compose up --build
 - **Palette builder** (`/palettes/generate`) — generates complementary, analogous, triadic, split-complementary, tetradic, or monochromatic harmonies from a base color.
 - **Image palette extraction** (`/images/extract-palette`) — runs k-means clustering (scikit-learn) over an uploaded image's pixels to find its dominant colors and their proportions.
 - **Color shifting** (`/colors/shift`) — shifts a color's hue/saturation toward the nearest color in a target palette while preserving its lightness.
+
+## UI
+
+The frontend uses [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com) (Radix-based components). To add more components:
+
+```
+cd frontend
+npx shadcn@latest add <component-name>
+```

@@ -1,13 +1,18 @@
+import { ArrowRight, Shuffle } from "lucide-react";
 import { useState } from "react";
 
-import { shiftColorsToPalette } from "../api/palettes";
-import { ColorPicker } from "../components/ColorPicker/ColorPicker";
-import { ColorSwatch } from "../components/ColorSwatch/ColorSwatch";
-import type { ColorShiftResult } from "../types/color";
+import { shiftColorsToPalette } from "@/api/palettes";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { ColorPicker } from "@/components/ColorPicker/ColorPicker";
+import { ColorSwatch } from "@/components/ColorSwatch/ColorSwatch";
+import type { ColorShiftResult } from "@/types/color";
 
 export function ColorShiftPage() {
   const [targetColor, setTargetColor] = useState("#FF0000");
-  const [paletteColors, setPaletteColors] = useState(["#123456", "#ABCDEF"]);
+  const [paletteColors, setPaletteColors] = useState(["#283044", "#78A1BB", "#EBF5EE", "#BFA89E", "#8B786D"]);
   const [results, setResults] = useState<ColorShiftResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -30,30 +35,55 @@ export function ColorShiftPage() {
   };
 
   return (
-    <div>
-      <h1>Shift a Color to Match a Palette</h1>
-
-      <h3>Color to shift</h3>
-      <ColorPicker value={targetColor} onChange={setTargetColor} />
-
-      <h3>Target palette</h3>
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap" }}>
-        {paletteColors.map((hex, index) => (
-          <ColorPicker key={index} value={hex} onChange={(value) => updatePaletteColor(index, value)} />
-        ))}
+    <div className="flex flex-col gap-6">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight">Shift a color to match a palette</h1>
+        <p className="text-muted-foreground">
+          Nudge a color's hue and saturation toward the closest color in your target palette.
+        </p>
       </div>
 
-      <button onClick={() => void handleShift()} disabled={loading} style={{ marginTop: 16 }}>
-        {loading ? "Shifting..." : "Shift color"}
-      </button>
+      <Card>
+        <CardHeader>
+          <CardTitle>Colors</CardTitle>
+          <CardDescription>Pick the color to shift and the palette it should blend into.</CardDescription>
+        </CardHeader>
+        <CardContent className="flex flex-col gap-6">
+          <ColorPicker value={targetColor} onChange={setTargetColor} label="Color to shift" />
 
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
+          <div className="flex flex-col gap-1.5">
+            <Label>Target palette</Label>
+            <div className="flex flex-wrap gap-4">
+              {paletteColors.map((hex, index) => (
+                <ColorPicker key={index} value={hex} onChange={(value) => updatePaletteColor(index, value)} />
+              ))}
+            </div>
+          </div>
+
+          <Button onClick={() => void handleShift()} disabled={loading} className="w-fit rounded-full px-6">
+            <Shuffle className="size-4" />
+            {loading ? "Shifting..." : "Shift color"}
+          </Button>
+        </CardContent>
+      </Card>
+
+      {error && (
+        <Alert variant="destructive">
+          <AlertDescription>{error}</AlertDescription>
+        </Alert>
+      )}
 
       {results.length > 0 && (
-        <div style={{ display: "flex", gap: 24, marginTop: 24 }}>
-          <ColorSwatch color={results[0].original} label="Original" />
-          <ColorSwatch color={results[0].shifted} label="Shifted" />
-        </div>
+        <Card>
+          <CardHeader>
+            <CardTitle>Result</CardTitle>
+          </CardHeader>
+          <CardContent className="flex items-center gap-4">
+            <ColorSwatch color={results[0].original} label="Original" />
+            <ArrowRight className="size-5 shrink-0 text-muted-foreground" />
+            <ColorSwatch color={results[0].shifted} label="Shifted" />
+          </CardContent>
+        </Card>
       )}
     </div>
   );

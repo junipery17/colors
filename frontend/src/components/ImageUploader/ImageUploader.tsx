@@ -1,4 +1,7 @@
+import { Upload } from "lucide-react";
 import { useRef, type ChangeEvent } from "react";
+
+import { Button } from "@/components/ui/button";
 
 interface ImageUploaderProps {
   onSelect: (file: File) => void;
@@ -23,7 +26,18 @@ export function ImageUploader({ onSelect, disabled }: ImageUploaderProps) {
         accept="image/*"
         disabled={disabled}
         onChange={handleChange}
+        className="hidden"
       />
+      <Button
+        type="button"
+        variant="secondary"
+        disabled={disabled}
+        onClick={() => inputRef.current?.click()}
+        className="rounded-full"
+      >
+        <Upload className="size-4" />
+        Choose an image
+      </Button>
     </div>
   );
 }
